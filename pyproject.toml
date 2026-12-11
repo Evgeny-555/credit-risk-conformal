@@ -1,0 +1,17 @@
+[project]
+name = "credit-risk-conformal"
+version = "0.1.0"
+description = "Consumer credit 12M PD scoring with OOT validation, calibration, conformal underwriting, and FastAPI inference."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]

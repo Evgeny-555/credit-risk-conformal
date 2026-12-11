@@ -1,0 +1,14 @@
+.venv/
+.git/
+data/
+notebooks/
+tests/
+artifacts/figures/
+artifacts/reports/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.zip
+*.csv
+*.parquet

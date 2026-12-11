@@ -1,0 +1,163 @@
+paths:
+  raw_csv: data/raw/LoanData_Bondora.csv
+  clean_parquet: data/processed/bondora_clean.parquet
+  model_bundle: artifacts/models/model_bundle.joblib
+  reports_dir: artifacts/reports
+  figures_dir: artifacts/figures
+
+target:
+  name: default_12m
+  report_as_of: "2021-07-20"
+  maturation_cutoff: "2020-07-20"
+  horizon_days: 365
+
+splits:
+  min_date: "2014-01-01"
+  val_start: "2019-01-01"
+  calib_start: "2019-07-01"
+  oot_start: "2020-01-01"
+
+features:
+  allowed:
+    - AppliedAmount
+    - Amount
+    - Interest
+    - LoanDuration
+    - MonthlyPayment
+    - UseOfLoan
+    - NewCreditCustomer
+    - VerificationType
+    - Age
+    - Gender
+    - Country
+    - LanguageCode
+    - Education
+    - MaritalStatus
+    - NrOfDependants
+    - HomeOwnershipType
+    - EmploymentStatus
+    - EmploymentDurationCurrentEmployer
+    - WorkExperience
+    - OccupationArea
+    - IncomeFromPrincipalEmployer
+    - IncomeFromPension
+    - IncomeFromFamilyAllowance
+    - IncomeFromSocialWelfare
+    - IncomeFromLeavePay
+    - IncomeFromChildSupport
+    - IncomeOther
+    - IncomeTotal
+    - ExistingLiabilities
+    - LiabilitiesTotal
+    - RefinanceLiabilities
+    - DebtToIncome
+    - FreeCash
+    - MonthlyPaymentDay
+    - ApplicationSignedHour
+    - ApplicationSignedWeekday
+    - CreditScoreEsMicroL
+    - CreditScoreEsEquifaxRisk
+    - CreditScoreFiAsiakasTietoRiskGrade
+    - CreditScoreEeMini
+    - NoOfPreviousLoansBeforeLoan
+    - AmountOfPreviousLoansBeforeLoan
+    - PreviousRepaymentsBeforeLoan
+    - PreviousEarlyRepaymentsBefoleLoan
+    - PreviousEarlyRepaymentsCountBeforeLoan
+
+  categorical:
+    - Country
+    - LanguageCode
+    - UseOfLoan
+    - NewCreditCustomer
+    - VerificationType
+    - Gender
+    - Education
+    - MaritalStatus
+    - NrOfDependants
+    - HomeOwnershipType
+    - EmploymentStatus
+    - EmploymentDurationCurrentEmployer
+    - WorkExperience
+    - OccupationArea
+    - CreditScoreEsMicroL
+    - CreditScoreEsEquifaxRisk
+    - CreditScoreFiAsiakasTietoRiskGrade
+    - CreditScoreEeMini
+
+  forbidden_leakage:
+    - Status
+    - DefaultDate
+    - ContractEndDate
+    - MaturityDate_Last
+    - LastPaymentOn
+    - NextPaymentDate
+    - NextPaymentNr
+    - NrOfScheduledPayments
+    - PrincipalPaymentsMade
+    - InterestAndPenaltyPaymentsMade
+    - PrincipalWriteOffs
+    - InterestAndPenaltyWriteOffs
+    - PrincipalBalance
+    - InterestAndPenaltyBalance
+    - PrincipalOverdueBySchedule
+    - CurrentDebtDaysPrimary
+    - DebtOccuredOn
+    - CurrentDebtDaysSecondary
+    - DebtOccuredOnForSecondary
+    - PlannedPrincipalTillDate
+    - PlannedInterestTillDate
+    - PlannedPrincipalPostDefault
+    - PlannedInterestPostDefault
+    - EAD1
+    - EAD2
+    - PrincipalRecovery
+    - InterestRecovery
+    - RecoveryStage
+    - StageActiveSince
+    - Restructured
+    - ActiveLateCategory
+    - WorseLateCategory
+    - ActiveLateLastPaymentCategory
+    - GracePeriodStart
+    - GracePeriodEnd
+    - ReScheduledOn
+    - ActiveScheduleFirstPaymentReached
+    - PrincipalDebtServicingCost
+    - InterestAndPenaltyDebtServicingCost
+    - ProbabilityOfDefault
+    - ExpectedLoss
+    - LossGivenDefault
+    - ExpectedReturn
+    - Rating
+    - ModelVersion
+    - EL_V0
+    - Rating_V0
+    - EL_V1
+    - Rating_V1
+    - Rating_V2
+    - BidsPortfolioManager
+    - BidsApi
+    - BidsManual
+
+model:
+  seed: 42
+  lgbm:
+    n_estimators: 2000
+    learning_rate: 0.03
+    num_leaves: 31
+    min_child_samples: 100
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.8
+    reg_alpha: 1.0
+    reg_lambda: 5.0
+    early_stopping_rounds: 50
+
+conformal:
+  alpha: 0.25
+
+economics:
+  cost_of_funds: 0.08
+  k_bal: 0.85
+  lgd: 0.65
